@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>PixelPort Dashboard</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#f2f2f2;
+}
+
+/* LOGIN */
+
+#loginPage{
+    text-align:center;
+    margin-top:150px;
+}
+
+input{
+    padding:10px;
+    width:250px;
+    margin:5px;
+}
+
+button{
+    cursor:pointer;
+}
+
+/* NAVBAR */
+
+nav{
+    background:black;
+    color:white;
+    padding:20px;
+    display:flex;
+    justify-content:space-between;
+}
+
+.logoutBtn{
+    background:red;
+    color:white;
+    border:none;
+    padding:10px;
+}
+
+/* DASHBOARD */
+
+#dashboardPage{
+    display:none;
+}
+
+.menu{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    padding:30px;
+}
+
+.box{
+    width:250px;
+    height:90px;
+    border:5px solid black;
+    background:white;
+    font-size:24px;
+    font-weight:bold;
+}
+
+/* CONTENT AREA */
+
+.content{
+    background:white;
+    margin:20px;
+    padding:20px;
+    border:2px solid black;
+    display:none;
+}
+
+h2{
+    margin-top:0;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<div id="loginPage">
+
+    <h1>Login</h1>
+
+    <input type="email"
+           id="email"
+           placeholder="Email">
+
+    <br>
+
+    <input type="password"
+           id="password"
+           placeholder="Password">
+
+    <br><br>
+
+    <button onclick="login()">
+        Login
+    </button>
+
+</div>
+
+<!-- DASHBOARD -->
+
+<div id="dashboardPage">
+
+    <nav>
+
+        <h2>Nav Bar</h2>
+
+        <div>
+            <span id="userEmail"></span>
+            <button class="logoutBtn"
+                    onclick="logout()">
+                LOGOUT
+            </button>
+        </div>
+
+    </nav>
+
+    <div class="menu">
+
+        <button class="box"
+                onclick="showSection('createProject')">
+            CREATE PROJECT
+        </button>
+
+        <button class="box"
+                onclick="showSection('getProject')">
+            GET ALL PROJECT
+        </button>
+
+        <button class="box"
+                onclick="showSection('createAsset')">
+            CREATE ASSET
+        </button>
+
+        <button class="box"
+                onclick="showSection('getAsset')">
+            GET ALL ASSET
+        </button>
+
+        <button class="box"
+                onclick="showSection('createGuide')">
+            CREATE BRANDGUIDE
+        </button>
+
+        <button class="box"
+                onclick="showSection('getGuide')">
+            GET ALL BRANDGUIDE
+        </button>
+
+    </div>
+
+    <!-- CREATE PROJECT -->
+
+    <div id="createProject" class="content">
+
+        <h2>Create Project</h2>
+
+        <input placeholder="Project Name">
+
+        <br><br>
+
+        <input placeholder="Description">
+
+        <br><br>
+
+        <button>Create</button>
+
+    </div>
+
+    <!-- GET PROJECT -->
+
+    <div id="getProject" class="content">
+
+        <h2>All Projects</h2>
+
+        <ul>
+            <li>Project 1</li>
+            <li>Project 2</li>
+            <li>Project 3</li>
+        </ul>
+
+    </div>
+
+    <!-- CREATE ASSET -->
+
+    <div id="createAsset" class="content">
+
+        <h2>Create Asset</h2>
+
+        <input placeholder="Asset Name">
+
+        <br><br>
+
+        <input placeholder="Asset Type">
+
+        <br><br>
+
+        <button>Create Asset</button>
+
+    </div>
+
+    <!-- GET ASSET -->
+
+    <div id="getAsset" class="content">
+
+        <h2>All Assets</h2>
+
+        <ul>
+            <li>Logo.png</li>
+            <li>Banner.jpg</li>
+            <li>Video.mp4</li>
+        </ul>
+
+    </div>
+
+    <!-- CREATE GUIDE -->
+
+    <div id="createGuide" class="content">
+
+        <h2>Create BrandGuide</h2>
+
+        <input placeholder="Guide Name">
+
+        <br><br>
+
+        <textarea rows="5" cols="50"></textarea>
+
+        <br><br>
+
+        <button>Create Guide</button>
+
+    </div>
+
+    <!-- GET GUIDE -->
+
+    <div id="getGuide" class="content">
+
+        <h2>All BrandGuides</h2>
+
+        <ul>
+            <li>Guide A</li>
+            <li>Guide B</li>
+            <li>Guide C</li>
+        </ul>
+
+    </div>
+
+</div>
+
+<script>
+
+function login(){
+
+    let email =
+    document.getElementById("email").value;
+
+    let password =
+    document.getElementById("password").value;
+
+    if(email=="" || password==""){
+        alert("Enter Email and Password");
+        return;
+    }
+
+    localStorage.setItem("email",email);
+
+    document.getElementById("loginPage")
+    .style.display="none";
+
+    document.getElementById("dashboardPage")
+    .style.display="block";
+
+    document.getElementById("userEmail")
+    .innerHTML=email;
+}
+
+function logout(){
+
+    if(confirm("Logout?")){
+
+        localStorage.clear();
+
+        location.reload();
+    }
+}
+
+function showSection(id){
+
+    let sections =
+    document.getElementsByClassName("content");
+
+    for(let i=0;i<sections.length;i++){
+
+        sections[i].style.display="none";
+    }
+
+    document.getElementById(id)
+    .style.display="block";
+}
+
+</script>
+
+</body>
+</html>
